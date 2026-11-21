@@ -9,7 +9,6 @@ internal static class Scp1509Resurrected_OnEffectUpdate
 {
     internal static bool Prefix(Scp1509Resurrected __instance)
     {
-        CL.Info("OVERRIDING UPDATE");
         return false;
     }
 }

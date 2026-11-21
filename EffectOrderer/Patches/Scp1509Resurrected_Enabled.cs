@@ -1,6 +1,8 @@
 ﻿using CustomPlayerEffects;
 using HarmonyLib;
 using PlayerRoles;
+using PlayerStatsSystem;
+using UnityEngine;
 
 namespace EffectOrderer.Patches;
 
@@ -12,7 +14,12 @@ internal static class Scp1509Resurrected_Enabled
     {
         if (__instance.Hub.IsSCP())
         {
-            CL.Info("IS SCP ENABLED");
+            __instance._lastSaveTime = Time.timeSinceLevelLoad;
+            __instance.Hub.playerStats.TryGetModule(out __instance._ahpStat);
+            __instance.Hub.playerStats.TryGetModule(out __instance._hpStat);
+
+            __instance._ahpStat.MaxValue = 25f;
+            __instance._ahpStat.ServerAddProcess(25f, 25f, 0f, 0.7f, 0f, persistant: false);
             return false;
         }
         else
