@@ -23,7 +23,7 @@ internal sealed class Main : Plugin
 	public override Version Version => Versioning.Version;
 
 	/// <inheritdoc/>
-	public override Version RequiredApiVersion => new(LabApi.Features.LabApiProperties.CompiledVersion);
+	public override Version RequiredApiVersion { get; } = new(LabApi.Features.LabApiProperties.CompiledVersion);
 
 	/// <inheritdoc/>
 	public override void Enable()
